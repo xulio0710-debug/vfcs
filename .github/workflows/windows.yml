@@ -1,0 +1,29 @@
+
+name: VFCS Windows VST3
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Configure CMake
+        run: cmake -S . -B build -A x64
+
+      - name: Build VFCS VST3
+        run: cmake --build build --config Release --parallel
+
+      - name: Upload VFCS VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: VFCS-VST3-Windows
+          path: build/VFCS_artefacts/Release/VST3/
+          if-no-files-found: error
